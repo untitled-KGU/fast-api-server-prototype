@@ -4,7 +4,9 @@ from fastapi import FastAPI, HTTPException
 from app.service.classifier import MaterialClassifier
 from app.utils.storage import ImageStorage
 from app.model.request import ExtractRequest
+from dotenv import load_dotenv
 
+load_dotenv()
 app = FastAPI()
 classifier = MaterialClassifier()
 image_storage = ImageStorage()

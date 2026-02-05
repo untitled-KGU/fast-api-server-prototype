@@ -10,7 +10,7 @@ class MaterialClassifier:
         self.device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
         self.autocast_device = "cuda" if self.device == "cuda" else "cpu"
         
-        self.yolo = YOLO("yolov8x-oiv7.pt").to(self.device)
+        self.yolo = YOLO("./models/yolov8x-oiv7.pt").to(self.device)
         self.clip_model, _, self.preprocess = open_clip.create_model_and_transforms(
             'ViT-B-32', pretrained='laion2b_s34b_b79k'
         )
