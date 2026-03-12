@@ -1,5 +1,5 @@
 import asyncio
-import cv2
+import cv2, json
 import numpy as np
 from aio_pika import Channel
 from aio_pika.abc import AbstractIncomingMessage
@@ -35,7 +35,7 @@ class RequestMessageConsumer:
     async def consume(self, message: AbstractIncomingMessage):
         async with message.process():
             body = message.body.decode('utf-8')
-            request_id = body.strip('"')
+            request_id = json.loads(body)
             print(f"[MQ] Received request_id: {request_id}")
 
             result_data = await asyncio.to_thread(self._process_image, request_id)
