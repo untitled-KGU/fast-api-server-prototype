@@ -6,10 +6,23 @@ from app.utils.storage import ImageStorage
 from app.model.request import ExtractRequest
 from dotenv import load_dotenv
 
+from contextlib import asynccontextmanager
+from app.message.rabbitmq import init_rabbitmq, close_rabbitmq
+
 load_dotenv()
-app = FastAPI()
 classifier = MaterialClassifier()
 image_storage = ImageStorage()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    connection = await init_rabbitmq(classifier, image_storage)
+    
+    yield
+    
+    await close_rabbitmq(connection)
+
+app = FastAPI(lifespan=lifespan)
+
 
 @app.post("/extracts")
 async def extract_and_crop(data: ExtractRequest):

@@ -10,4 +10,13 @@ services:
     environment:
       - CROP_IMAGE_DIR=/fast-api-prototype/outputs
       - ORIGIN_IMAGE_DIR=/fast-api-prototype/inputs
+      
+      - RABBITMQ_HOST=${RABBITMQ_HOST:-host.docker.internal} 
+      - RABBITMQ_PORT=${RABBITMQ_PORT:-5672}
+      - RABBITMQ_USERNAME=${RABBITMQ_USERNAME:-test}
+      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:-1234}
+
+      - RABBITMQ_EXCHANGE=${RABBITMQ_EXCHANGE:-analysis.exchange}
+      - RABBITMQ_REQUEST_QUEUE=${RABBITMQ_REQUEST_QUEUE:-analysis.request.queue}
+      - RABBITMQ_RESULT_ROUTING_KEY=${RABBITMQ_RESULT_ROUTING_KEY:-analysis.result}
     restart: always

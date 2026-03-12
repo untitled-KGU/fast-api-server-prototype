@@ -16,3 +16,6 @@ open-clip-torch
 # Deep Learning Framework
 torch
 torchvision
+
+# RabbitMQ
+aio_pika
